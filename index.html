@@ -7,14 +7,142 @@
     <title>Arcade Hub | Play 4 Amazing Games</title>
     <meta name="description"
         content="A premium arcade experience with 4 unique games: Tic-Tac-Toe, Rock Paper Scissors, Word Guessing, and Battle Quest.">
-    <!-- Retro Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;900&family=Press+Start+2P&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+
+    <div class="idioma-selector">
+        <button onclick="changeLanguage('es')" class="btn-lang" id="btn-es">Español</button>
+        <button onclick="changeLanguage('en')" class="btn-lang" id="btn-en">English</button>
+    </div>
+
     <style>
-        /* Extra Retro Fonts only for small elements or headers */
+        .idioma-selector {
+            top: 10px;
+            right: 10px;
+            position: fixed;    
+            display: flex;
+            gap: 10px;
+            margin: 20px;
+            z-index: 999;
+        }
+
+        .btn-lang {
+            padding: 8px 16px;
+            border: 2px solid #007bff;
+            background-color: white;
+            color: #007bff;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-lang:hover {
+            background-color: #f0f7ff;
+        }
+
+        /* Active highlight styling state */
+        .btn-active {
+            background-color: #007bff;
+            color: white;
+        }
+
+        /* ===== GUESSWORD KEYBOARD & BOXES ===== */
+        .gw-word-display {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 18px auto 10px;
+        }
+
+        .gw-letter-box {
+            width: 38px;
+            height: 44px;
+            border: 2px solid rgba(255,255,255,0.35);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1rem;
+            color: #fff;
+            background: rgba(0,0,0,0.4);
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        .gw-letter-box.correct {
+            background: #22c55e;
+            border-color: #16a34a;
+            color: #fff;
+            box-shadow: 0 0 10px #22c55e88;
+        }
+
+        .gw-keyboard {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            margin: 14px auto;
+        }
+
+        .gw-keyboard-row {
+            display: flex;
+            gap: 5px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .gw-key {
+            min-width: 32px;
+            height: 36px;
+            padding: 0 8px;
+            border: 2px solid #495057;
+            border-radius: 5px;
+            background: #313745; /* light gray default */
+            color: #0b1220; /* dark text for contrast */
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.55rem;
+            transition: background 0.2s, opacity 0.2s;
+        }
+
+        /* Correct letter - same green as grid */
+        .gw-key.hit {
+            background: #2f855a;
+            border-color: #2f855a;
+            color: #fff;
+            opacity: 0.95;
+        }
+
+        /* Absent letter - darker gray to differentiate */
+        .gw-key.miss {
+            background: #1f2937;
+            border-color: #0f1720;
+            color: #cbd5e1;
+            opacity: 0.95;
+        }
+
+        /* Present but wrong position - exact orange used in grid */
+        .gw-key.wrong-position {
+            background: #dd6b20;
+            border-color: #dd6b20;
+            color: #000;
+            opacity: 0.95;
+        }
+
+        .gw-length-label {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.6rem;
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            margin-top: 4px;
+            letter-spacing: 1px;
+        }
+
+        /* Extra Retro Fonts elements */
         #arc-simulation-chamber h2,
         .hero h1 {
             font-family: 'Press Start 2P', cursive;
@@ -40,7 +168,6 @@
 </head>
 
 <body>
-    <!-- Dynamic Background Elements -->
     <div class="grid-container"></div>
     <div class="floating-orbs">
         <div class="orb orb-1"></div>
@@ -49,7 +176,6 @@
     </div>
 
     <div id="arc-system-core">
-        <!-- Main Hub View -->
         <main id="arc-hub-portal" class="view active">
             <header class="hero">
                 <h1><span>ARCADE</span> HUB</h1>
@@ -57,7 +183,6 @@
             </header>
 
             <div class="game-grid">
-                <!-- Game Card 1: Guess The Word -->
                 <div class="game-card" data-game="guessword">
                     <span class="card-icon">🧐</span>
                     <h3>Guess Word</h3>
@@ -65,21 +190,18 @@
                     <div style="position: absolute; bottom: 5px; right: 8px; font-size: 10px; opacity: 0.4">LVL 1</div>
                 </div>
 
-                <!-- Game Card 2: Battle Game -->
                 <div class="game-card" data-game="battlegame">
                     <span class="card-icon">⚔️</span>
                     <h3>Battle Quest</h3>
                     <button class="btn-play">START FIGHT</button>
                 </div>
 
-                <!-- Game Card 3: Rock Paper Scissors -->
                 <div class="game-card" data-game="rps">
                     <span class="card-icon">✂️</span>
                     <h3>Roshambo</h3>
                     <button class="btn-play">CHALLENGE</button>
                 </div>
 
-                <!-- Game Card 4: Tic Tac Toe -->
                 <div class="game-card" data-game="tictactoe">
                     <span class="card-icon">⭕</span>
                     <h3>Neon Duel</h3>
@@ -88,19 +210,16 @@
             </div>
         </main>
 
-        <!-- Dynamic Game Container -->
         <section id="arc-simulation-chamber" class="view">
             <div class="game-container">
                 <button id="arc-abort-signal" class="btn-back">
                     <span class="back-msg">EXIT HUB</span>
                 </button>
                 <div id="arc-render-zone">
-                    <!-- Game content will be injected here -->
-                </div>
+                    </div>
             </div>
         </section>
 
-        <!-- Instruction Modal -->
         <div id="arc-dialog-veil" class="modal-overlay">
             <div class="modal">
                 <button id="arc-dialog-close" class="modal-close">&times;</button>
@@ -114,7 +233,6 @@
         </div>
     </div>
 
-    <!-- Scripts -->
     <script src="main.js"></script>
 </body>
 
